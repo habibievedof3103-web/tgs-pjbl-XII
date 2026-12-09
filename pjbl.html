@@ -1,0 +1,1016 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noctyreshopp - Jacket, Hoodie & Sweater</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<script>
+tailwind.config = {
+    theme: {
+        extend: {
+            colors: {
+                navy: {
+                    800: '#1e293b',
+                    900: '#0f172a',
+                    950: '#090d16'
+                },
+                silver: {
+                    100: '#f1f5f9',
+                    200: '#e2e8f0',
+                    400: '#94a3b8',
+                    600: '#475569'
+                }
+            }
+        }
+    }
+}
+</script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #eef2f7;
+    font-family: Arial, sans-serif;
+}
+
+.product-card {
+    background: white;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(15,23,42,.08);
+    transition: .25s;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 14px rgba(15,23,42,.13);
+}
+
+.product-image {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    background: #e2e8f0;
+    display: block;
+}
+
+.product-info {
+    padding: 8px;
+    flex: 1;
+}
+
+.product-name {
+    font-size: 12px;
+    font-weight: bold;
+    color: #0f172a;
+    min-height: 15px;
+}
+
+.product-description {
+    font-size: 10px;
+    color: #64748b;
+    margin-top: 3px;
+}
+
+.product-price {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-top: 5px;
+}
+
+.product-rating {
+    font-size: 10px;
+    margin-top: 4px;
+    color: #64748b;
+}
+
+.product-form {
+    padding: 7px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.product-form input {
+    width: 100%;
+    height: 23px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 3px 7px;
+    font-size: 10px;
+    outline: none;
+}
+
+.product-form input:focus {
+    border-color: #0f172a;
+}
+
+.whatsapp-btn {
+    background: #16a34a;
+    color: white;
+    padding: 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.whatsapp-btn:hover {
+    background: #15803d;
+}
+
+.badge-product {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    background: #0f172a;
+    color: white;
+    font-size: 9px;
+    padding: 3px 7px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.badge-stock {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    background: #64748b;
+    color: white;
+    font-size: 9px;
+    padding: 3px 7px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+#product-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 13px;
+}
+
+@media(max-width: 900px) {
+    #product-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .product-image {
+        height: 145px;
+    }
+}
+
+@media(max-width: 600px) {
+    #product-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+    .product-image {
+        height: 135px;
+    }
+}
+
+@media(max-width: 360px) {
+    #product-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.admin-table th {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+</style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+<!-- HEADER -->
+<header class="bg-navy-950 text-white sticky top-0 z-50 shadow-md">
+
+<div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
+
+    <!-- LOGO -->
+    <div onclick="switchTab('shop')" class="flex items-center gap-2 cursor-pointer shrink-0">
+
+        <div class="bg-silver-400 text-navy-950 w-9 h-9 rounded flex items-center justify-center">
+            <i class="fa-solid fa-store text-lg"></i>
+        </div>
+
+        <div>
+            <h1 class="font-bold text-sm">Noctyreshopp</h1>
+            <p class="text-[9px] text-silver-400">Jacket, Hoodie & Sweater Store</p>
+        </div>
+
+    </div>
+
+    <!-- SEARCH -->
+    <div class="hidden sm:flex flex-1 max-w-md mx-5">
+
+        <input
+            id="search-input"
+            type="text"
+            placeholder="Cari jaket, hoodie, sweater..."
+            oninput="renderProducts()"
+            class="w-full px-3 py-2 rounded-l text-xs text-slate-800 outline-none">
+
+        <button onclick="renderProducts()" class="bg-silver-600 px-3 rounded-r">
+            <i class="fa-solid fa-search"></i>
+        </button>
+
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="flex gap-2 shrink-0">
+
+        <button id="btn-shop" onclick="switchTab('shop')"
+            class="bg-slate-600 px-3 py-2 rounded text-xs font-bold">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="hidden sm:inline">Toko</span>
+        </button>
+
+        <button id="btn-admin" onclick="switchTab('admin')"
+            class="bg-slate-800 hover:bg-slate-700 px-3 py-2 rounded text-xs font-bold">
+            <i class="fa-solid fa-chart-line"></i>
+            <span class="hidden sm:inline">Admin Dashboard</span>
+        </button>
+
+    </div>
+
+</div>
+</header>
+
+
+<!-- KONTEN UTAMA -->
+<main class="max-w-6xl w-full mx-auto px-3 sm:px-4 py-3 flex-1">
+
+<!-- HALAMAN TOKO -->
+<section id="shop-section">
+
+    <!-- JUDUL KATALOG -->
+    <div class="flex justify-between items-center mb-3">
+
+        <div>
+            <h2 class="text-sm sm:text-base font-bold text-navy-900">
+                Koleksi Produk Noctyreshopp
+            </h2>
+
+            <p class="text-[10px] text-slate-500">
+                Pilihan jaket, hoodie, dan sweater premium
+            </p>
+        </div>
+
+        <span class="text-[10px] bg-white border px-3 py-2 rounded-full text-slate-600">
+            <i class="fa-solid fa-shirt"></i>
+            15 Produk
+        </span>
+
+    </div>
+
+    <!-- FILTER KATEGORI -->
+    <div class="flex flex-wrap gap-2 mb-3">
+
+        <button onclick="filterCategory('Semua')" class="category-btn bg-navy-900 text-white px-3 py-1.5 rounded-full text-xs">
+            Semua
+        </button>
+
+        <button onclick="filterCategory('Jaket')" class="category-btn bg-white px-3 py-1.5 rounded-full text-xs">
+            Jaket
+        </button>
+
+        <button onclick="filterCategory('Hoodie')" class="category-btn bg-white px-3 py-1.5 rounded-full text-xs">
+            Hoodie
+        </button>
+
+        <button onclick="filterCategory('Sweater')" class="category-btn bg-white px-3 py-1.5 rounded-full text-xs">
+            Sweater
+        </button>
+
+    </div>
+
+    <!-- PRODUK -->
+    <div id="product-list"></div>
+
+</section>
+
+
+<!-- HALAMAN ADMIN -->
+<section id="admin-section" class="hidden space-y-5">
+
+    <div class="bg-white p-5 rounded-lg shadow-sm">
+
+        <h2 class="text-xl font-bold text-navy-900">
+            Dashboard Admin Noctyreshopp
+        </h2>
+
+        <p class="text-xs text-slate-500 mt-1">
+            Pemantauan penjualan dan pengelolaan stok produk.
+        </p>
+
+    </div>
+
+    <!-- STATISTIK -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+
+        <div class="bg-white p-4 rounded-lg shadow-sm">
+            <i class="fa-solid fa-wallet text-xl text-slate-500"></i>
+            <p class="text-xs text-slate-500 mt-2">Total Pendapatan</p>
+            <h3 id="stat-revenue" class="font-bold text-lg mt-1">Rp 0</h3>
+        </div>
+
+        <div class="bg-white p-4 rounded-lg shadow-sm">
+            <i class="fa-solid fa-cart-shopping text-xl text-slate-500"></i>
+            <p class="text-xs text-slate-500 mt-2">Total Pesanan</p>
+            <h3 id="stat-orders" class="font-bold text-lg mt-1">0</h3>
+        </div>
+
+        <div class="bg-white p-4 rounded-lg shadow-sm">
+            <i class="fa-solid fa-box text-xl text-slate-500"></i>
+            <p class="text-xs text-slate-500 mt-2">Produk Terjual</p>
+            <h3 id="stat-items-sold" class="font-bold text-lg mt-1">0</h3>
+        </div>
+
+        <div class="bg-white p-4 rounded-lg shadow-sm">
+            <i class="fa-solid fa-shirt text-xl text-slate-500"></i>
+            <p class="text-xs text-slate-500 mt-2">Produk Aktif</p>
+            <h3 id="stat-products-count" class="font-bold text-lg mt-1">15</h3>
+        </div>
+
+    </div>
+
+    <!-- STOK -->
+    <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+
+        <div class="p-4 border-b">
+            <h3 class="font-bold text-navy-900">
+                <i class="fa-solid fa-boxes-stacked mr-2"></i>
+                Manajemen Stok Produk
+            </h3>
+        </div>
+
+        <div class="overflow-x-auto">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Nama Produk</th>
+                        <th>Kategori</th>
+                        <th>Harga</th>
+                        <th>Stok</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="stock-table-body"></tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+    <!-- TRANSAKSI -->
+    <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+
+        <div class="p-4 border-b flex justify-between items-center">
+
+            <h3 class="font-bold text-navy-900">
+                <i class="fa-solid fa-clock-rotate-left mr-2"></i>
+                Riwayat Transaksi
+            </h3>
+
+            <button onclick="resetData()" class="bg-red-100 text-red-600 px-3 py-2 rounded text-xs">
+                Reset Data
+            </button>
+
+        </div>
+
+        <div class="overflow-x-auto">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>ID Transaksi</th>
+                        <th>Pembeli</th>
+                        <th>Produk</th>
+                        <th>Catatan</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="transaction-table-body"></tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="bg-navy-950 text-silver-400 text-center py-4 mt-2">
+
+    <h3 class="text-white font-bold text-sm">Noctyreshopp</h3>
+
+    <p class="text-[10px] mt-1">
+        Jacket, Hoodie & Sweater Store
+    </p>
+
+    <p class="text-[9px] mt-1">
+        © 2026 Noctyreshopp. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script>
+
+// =====================================
+// DATA PRODUK
+// =====================================
+
+const defaultProducts = [
+
+    // JAKET
+    {
+        id:1, category:"Jaket",
+        name:"Noctyre Bomber Classic Navy",
+        price:285000, rating:4.9, sold:58, stock:25,
+        image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600",
+        desc:"Jaket bomber navy premium."
+    },
+
+    {
+        id:2, category:"Jaket",
+        name:"SilverHawk Waterproof Parka",
+        price:345000, rating:4.8, sold:42, stock:15,
+        image:"https://images.unsplash.com/photo-1544923246-77307dd654cb?w=600",
+        desc:"Jaket parka waterproof."
+    },
+
+    {
+        id:4, category:"Jaket",
+        name:"Noctyre Casual Windbreaker",
+        price:220000, rating:4.9, sold:17, stock:30,
+        image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600",
+        desc:"Jaket windbreaker modern."
+    },
+
+    {
+        id:5, category:"Jaket",
+        name:"Baju Celana Full Paket",
+        price:380000, rating:5.0, sold:12, stock:10,
+        image:"https://images.unsplash.com/photo-1544441893-675973e31985?w=600",
+        desc:"Jaket sporty reflektif."
+    },
+
+    // HOODIE
+    {
+        id:6, category:"Hoodie",
+        name:"Noctyre Urban Navy Hoodie",
+        price:195000, rating:4.8, sold:30, stock:25,
+        image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600",
+        desc:"Hoodie navy premium."
+    },
+
+    {
+        id:7, category:"Hoodie",
+        name:"Silver Shield Riding Hoodie",
+        price:275000, rating:4.7, sold:28, stock:20,
+        image:"https://images.unsplash.com/photo-1578681994506-b8f463449011?w=600",
+        desc:"Hoodie riding tebal."
+    },
+
+    {
+        id:8, category:"Hoodie",
+        name:"Dark Navy Oversized Hoodie",
+        price:210000, rating:4.9, sold:22, stock:18,
+        image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600",
+        desc:"Hoodie oversized streetwear."
+    },
+
+    {
+        id:10, category:"Hoodie",
+        name:"Noctyre Minimalist Zip Sweater",
+        price:240000, rating:4.8, sold:15, stock:14,
+        image:"https://images.unsplash.com/photo-1578681994506-b8f463449011?w=600",
+        desc:"Hoodie zipper minimalis."
+    },
+
+    // SWEATER
+    {
+        id:11, category:"Sweater",
+        name:"Classic Navy Knit Sweater",
+        price:185000, rating:4.7, sold:40, stock:22,
+        image:"https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600",
+        desc:"Sweater rajut navy."
+    },
+
+    {
+        id:12, category:"Sweater",
+        name:"Silver Grey Casual Baju",
+        price:190000, rating:4.9, sold:35, stock:18,
+        image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600",
+        desc:"Sweater abu-abu premium."
+    },
+
+    {
+        id:13, category:"Sweater",
+        name:"Noctyre Crewneck Dark",
+        price:175000, rating:4.8, sold:27, stock:20,
+        image:"https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600",
+        desc:"Sweater crewneck navy."
+    },
+
+    {
+        id:14, category:"Sweater",
+        name:"Silver Line Striped Baju",
+        price:200000, rating:4.6, sold:21, stock:15,
+        image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600",
+        desc:"Sweater rajut motif garis."
+    },
+
+    {
+        id:15, category:"Sweater",
+        name:"Noctyre Premium Turtleneck",
+        price:215000, rating:5.0, sold:18, stock:12,
+        image:"https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=600",
+        desc:"Sweater turtleneck premium."
+    }
+
+];
+
+
+// =====================================
+// PENYIMPANAN DATA
+// =====================================
+
+const savedProducts = JSON.parse(localStorage.getItem("noctyre_products")) || [];
+let products = defaultProducts.map(p => {
+    const old = savedProducts.find(x => x.id === p.id);
+    return {
+        ...p,
+        stock: old ? old.stock : p.stock,
+        sold: old ? old.sold : p.sold
+    };
+});
+
+let transactions =
+    JSON.parse(localStorage.getItem("noctyre_transactions")) || [];
+
+let activeCategory = "Semua";
+
+function saveData() {
+    localStorage.setItem("noctyre_products", JSON.stringify(products));
+    localStorage.setItem("noctyre_transactions", JSON.stringify(transactions));
+}
+
+
+// =====================================
+// FORMAT RUPIAH
+// =====================================
+
+function formatRupiah(number) {
+    return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        minimumFractionDigits: 0
+    }).format(number);
+}
+
+
+// =====================================
+// FILTER KATEGORI
+// =====================================
+
+function filterCategory(category) {
+
+    activeCategory = category;
+
+    document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.className = "category-btn bg-white px-3 py-1.5 rounded-full text-xs";
+    });
+
+    const buttons = document.querySelectorAll(".category-btn");
+    const index = ["Semua", "Jaket", "Hoodie", "Sweater"].indexOf(category);
+
+    if(index >= 0) {
+        buttons[index].className =
+            "category-btn bg-navy-900 text-white px-3 py-1.5 rounded-full text-xs";
+    }
+
+    renderProducts();
+}
+
+
+// =====================================
+// RENDER PRODUK
+// =====================================
+
+function renderProducts() {
+
+    const container = document.getElementById("product-list");
+
+    const search = document.getElementById("search-input").value.toLowerCase();
+
+    const filtered = products.filter(p => {
+
+        const matchCategory =
+            activeCategory === "Semua" || p.category === activeCategory;
+
+        const matchSearch =
+            p.name.toLowerCase().includes(search);
+
+        return matchCategory && matchSearch;
+
+    });
+
+    if(filtered.length === 0) {
+        container.innerHTML =
+            `<p class="col-span-full text-center bg-white p-8 rounded-lg">Produk tidak ditemukan.</p>`;
+        return;
+    }
+
+    container.innerHTML = filtered.map(p => `
+
+        <div class="product-card">
+
+            <div class="relative">
+
+                <img
+                    src="${p.image}"
+                    alt="${p.name}"
+                    class="product-image"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='https://placehold.co/600x500/e2e8f0/0f172a?text=Foto+Produk'">
+
+                <span class="badge-product">
+                    ${p.category}
+                </span>
+
+                <span class="badge-stock">
+                    Stok: ${p.stock}
+                </span>
+
+            </div>
+
+            <div class="product-info">
+
+                <h3 class="product-name">
+                    ${p.name}
+                </h3>
+
+                <p class="product-description">
+                    ${p.desc}
+                </p>
+
+                <div class="product-rating">
+                    <span class="text-amber-500">
+                        <i class="fa-solid fa-star"></i>
+                    </span>
+
+                    ${p.rating} |
+                    Terjual ${p.sold}
+                </div>
+
+                <p class="product-price">
+                    ${formatRupiah(p.price)}
+                </p>
+
+            </div>
+
+            <div class="product-form">
+
+                <input
+                    type="text"
+                    id="name-${p.id}"
+                    placeholder="Nama Pembeli...">
+
+                <input
+                    type="text"
+                    id="note-${p.id}"
+                    placeholder="Ukuran / Catatan (S, M, L, XL)">
+
+                <button
+                    onclick="checkoutWhatsApp(${p.id})"
+                    ${p.stock <= 0 ? "disabled" : ""}
+                    class="whatsapp-btn disabled:opacity-50">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+                    ${p.stock > 0 ? "Pesan via WhatsApp" : "Stok Habis"}
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+}
+
+
+// =====================================
+// CHECKOUT WHATSAPP
+// =====================================
+
+function checkoutWhatsApp(productId) {
+
+    const product = products.find(p => p.id === productId);
+
+    if(!product || product.stock <= 0) {
+        alert("Maaf, stok produk habis.");
+        return;
+    }
+
+    const buyer =
+        document.getElementById(`name-${productId}`).value.trim();
+
+    const note =
+        document.getElementById(`note-${productId}`).value.trim() || "Tidak ada catatan";
+
+    if(!buyer) {
+        alert("Masukkan nama pembeli terlebih dahulu.");
+        return;
+    }
+
+    const adminPhone = "6281216570368";
+    // Ganti dengan nomor WhatsApp toko kamu.
+
+    const transactionId = "TRX-" + Date.now();
+
+    const message = `
+Halo Admin Noctyreshopp!
+
+Saya ingin memesan produk:
+
+ID Transaksi: ${transactionId}
+Nama Pembeli: ${buyer}
+Kategori: ${product.category}
+Produk: ${product.name}
+Harga: ${formatRupiah(product.price)}
+Ukuran / Catatan: ${note}
+
+Mohon proses pesanan saya.
+Terima kasih.
+`;
+
+    const url =
+        `https://wa.me/${adminPhone}?text=${encodeURIComponent(message)}`;
+
+    const waWindow = window.open(url, "_blank");
+
+    if(!waWindow) {
+        alert("Pop-up diblokir browser. Izinkan pop-up terlebih dahulu.");
+        return;
+    }
+
+    product.stock--;
+    product.sold++;
+
+    transactions.unshift({
+        id: transactionId,
+        buyer: buyer,
+        product: product.name,
+        note: note,
+        total: product.price,
+        status: "Menunggu Konfirmasi"
+    });
+
+    saveData();
+    renderProducts();
+    updateAdminDashboard();
+
+}
+
+
+// =====================================
+// DASHBOARD ADMIN
+// =====================================
+
+function updateAdminDashboard() {
+
+    const revenue = transactions.reduce(
+        (sum, tx) => sum + tx.total, 0
+    );
+
+    const totalSold = products.reduce(
+        (sum, p) => sum + p.sold, 0
+    );
+
+    document.getElementById("stat-revenue").innerText =
+        formatRupiah(revenue);
+
+    document.getElementById("stat-orders").innerText =
+        transactions.length;
+
+    document.getElementById("stat-items-sold").innerText =
+        totalSold;
+
+    document.getElementById("stat-products-count").innerText =
+        products.length;
+
+
+    // TABEL STOK
+    document.getElementById("stock-table-body").innerHTML =
+        products.map(p => `
+
+        <tr>
+
+            <td>${p.name}</td>
+
+            <td>${p.category}</td>
+
+            <td>${formatRupiah(p.price)}</td>
+
+            <td>
+                <strong class="${p.stock <= 5 ? 'text-red-600' : 'text-green-600'}">
+                    ${p.stock} pcs
+                </strong>
+            </td>
+
+            <td>
+                <button
+                    onclick="addStock(${p.id})"
+                    class="bg-navy-900 text-white px-3 py-2 rounded text-xs">
+                    + Tambah Stok
+                </button>
+            </td>
+
+        </tr>
+
+    `).join("");
+
+
+    // TABEL TRANSAKSI
+    document.getElementById("transaction-table-body").innerHTML =
+        transactions.length === 0
+        ? `<tr><td colspan="6" class="text-center">Belum ada transaksi.</td></tr>`
+        : transactions.map(tx => `
+
+        <tr>
+
+            <td>${tx.id}</td>
+            <td>${tx.buyer}</td>
+            <td>${tx.product}</td>
+            <td>${tx.note}</td>
+            <td>${formatRupiah(tx.total)}</td>
+
+            <td>
+                <span class="text-amber-600 font-bold">
+                    ${tx.status}
+                </span>
+            </td>
+
+        </tr>
+
+    `).join("");
+
+}
+
+
+// =====================================
+// TAMBAH STOK
+// =====================================
+
+function addStock(productId) {
+
+    const product = products.find(p => p.id === productId);
+
+    const amount = prompt(
+        `Tambah stok ${product.name}:`,
+        "10"
+    );
+
+    if(amount === null) return;
+
+    const quantity = Number(amount);
+
+    if(!Number.isInteger(quantity) || quantity <= 0) {
+        alert("Masukkan jumlah stok berupa bilangan bulat positif.");
+        return;
+    }
+
+    product.stock += quantity;
+
+    saveData();
+    renderProducts();
+    updateAdminDashboard();
+
+    alert("Stok berhasil ditambahkan!");
+
+}
+
+
+// =====================================
+// NAVIGASI
+// =====================================
+
+function switchTab(tab) {
+
+    const shop = document.getElementById("shop-section");
+    const admin = document.getElementById("admin-section");
+
+    const btnShop = document.getElementById("btn-shop");
+    const btnAdmin = document.getElementById("btn-admin");
+
+    if(tab === "shop") {
+
+        shop.classList.remove("hidden");
+        admin.classList.add("hidden");
+
+        btnShop.className =
+            "bg-slate-600 px-3 py-2 rounded text-xs font-bold";
+
+        btnAdmin.className =
+            "bg-slate-800 hover:bg-slate-700 px-3 py-2 rounded text-xs font-bold";
+
+    } else {
+
+        shop.classList.add("hidden");
+        admin.classList.remove("hidden");
+
+        btnAdmin.className =
+            "bg-slate-600 px-3 py-2 rounded text-xs font-bold";
+
+        btnShop.className =
+            "bg-slate-800 hover:bg-slate-700 px-3 py-2 rounded text-xs font-bold";
+
+        updateAdminDashboard();
+
+    }
+
+}
+
+
+// =====================================
+// RESET DATA
+// =====================================
+
+function resetData() {
+
+    if(confirm("Yakin ingin mereset semua transaksi dan stok?")) {
+
+        transactions = [];
+
+        products = defaultProducts.map(p => ({...p}));
+
+        saveData();
+        renderProducts();
+        updateAdminDashboard();
+
+        alert("Data berhasil direset!");
+
+    }
+
+}
+
+
+// =====================================
+// INISIALISASI
+// =====================================
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    renderProducts();
+
+    updateAdminDashboard();
+
+});
+
+</script>
+
+</body>
+</html>
